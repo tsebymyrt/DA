@@ -1,149 +1,103 @@
-# DA ## 일단 깃부터
---넘의 것
-링크
+<div align="center">
 
-누구나 쉽게 이해할 수 있는 Git 에 입문 : https://backlogtool.com/git-guide/kr/
+# 🛍️ E-commerce KPI 분석 & 고객 세분화
 
-여기가 가장 배우기 쉬움. 찾아보기를 참고하여 운영하면 될 듯.
+**Dacon 데이터를 활용한 이커머스 비즈니스 인텔리전스 프로젝트**
 
-개인 테스트용 프로젝트: https://corean.backlogtool.com/dashboard
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white)
 
-용어
+</div>
 
-Commit
-커밋을 하는 행위가 HEAD에 반영한다는 뜻
-파일 or 폴더의 변경사항 저장.
-영문/숫자로 이루어진 40자리 고유이름을 가진다.
-커밋 메세지 (Git 권장)
-line 1: 변경내역 요약
-line 2: 공란
-line 3: 변경이유
-git commit --amend 가장 최근 커밋내용에 내용 수정 (설명뿐만 아니라, 파일도 추가/수정 가능하다.)
-git checkout -- <파일명> 로컬의 변경내용을 변경 전 HEAD로 되돌림추가한 내용과 변경내용은 남아있음.(commit만 안한 상태)
-Stage (=Index)
-commit한 이후 push는 안한 상태
-등록되지 않은 파일은 commit 되지 않는다.
-Checkout
-사용법
-git checkout <브랜치명>/<태크명>
-git checokut -b <새브랜치> <기존브랜치> 새로운 브랜치를 만들면서 입장합니다.
-해당 브랜치 입장
-git checkout -- 커밋전 파일의 변경내용을 취소하고 이전 커밋으로 되돌림
-HEAD
-현재 사용주인 Branch 의 선두부분
-이동
-HEAD를 이동하면 Branch가 변경
-^ or ~1 or ~ : 바로 이전 상태로
+---
 
+## 📌 프로젝트 개요
 
-^^ or 2: 2단계 앞으로
-git reset HEAD -- 커밋된 파일들을 취소
-Stash
-파일의 변경 내용을 일시적으로 기록해두는 영역
-Commit 보류
-나중에 다시 불러와서 branch에 commit 할 수 있음
-Branch
-사용법
-git branch bugFix (만들고) / git checkout bugFix (bugFix로 갈아탐)
-git checkout -b bugFix bugfix 브랜치를 만들고 갈아탐`
-git checkout -b release-0.90 development evelopment 브랜치로부터 만듦`
-git branch -m <기존브랜치> <새로운브랜치> 기존브랜치를 새로운 브랜치로 변경합니다. -M 옵션을 사용하면 이미 있는 브랜치라도 덮어씁니다.
-통합 브랜치: Master Branch
-토픽 브랜치: Feater Branch
-성공적인 Git 브랜칭 모델
-Main Branch (master, develop)
-Feature or Topic Branch (develop-featcher)
-Release Branch (develop - release(bugfix) - mastert순)
-Hotfix Branch (master-hotfix 긴급수정)
-통합
-Merge
-사용법
-git merge <브랜치> <브랜치>를 현재 브랜치로 합침.
-git checkout master
-git merge --no-ff release-0.9.0 release 브랜치를 merge. no-ff는 히스토리를 명시적으로 만듦
-FF(Fast Forward) Merge: 분기된 branch만 변경사항이 있을때
-ex. Master -> BugFix -> Master
-non fast-forward 옵션 : bugFix branch가 그대로 남기 때문에 관리상 유용
-Merge Commit : 양쪽의 변경을 가져와서 수정후 Commit
-Merge 단점: 변경사항이 그대로 남아있기때문에 이력이 복잡해짐.
-토픽브랜치에 통합 브랜치의 최근 코드를 적용할 경우 무슨 코드들이 바뀌었는지 확인할 필요가 있기 때문에 rebase 사용.
-ex) git checkout master git merge hotfix : Host가 통합 브랜치이다.
-git merge --squash
-해당 브랜치의 커밋 전체를 통합한 커밋 추가
-토픽브랜치 안의 커밋을 한꺼번에 모아 통합 브랜치에 병합할때 사용
-Rebase
-사용법
-git rebase <브랜치> <브랜치>를 현재 브랜치에 적용합니다.
-이력은 단순해지지만, 토픽 브랜치의 commit 이력이 변경됨.
-토픽 브랜치가 그대로 통합 브랜치의 끝(HEAD)에 얹혀지는 스타일.
-각각의 commit에서 충돌내용을 수정할 필요가 있음.
-통합 브랜치의 HEAD(위치)는 이전 상태로 그대로 있으니 bugFix Branch와 FF Merge를 해서 옮겨주어야 한다.
-ex) 통합 브랙치에 토픽 브랜치를 불러올 경우 rebase 한뒤 merge
-ex) git checkout issue3 / git rebase master : merge와 달리 Host가 토픽브랜치이다.
-충돌시 취소하려면 git rebase --abort
-git rebase -i
-특정 커밋을 다시 쓰거나 다른 커밋과 바꾸기. 특정 위치 커밋 삭제나 여러 커밋을 하나로 통합도 가능.
-git rebase -i HEAD~5
-s(squash)는 이전 커밋과 병합
-용도
-push 하기 전에 커밋내용 정리
-이전 커밋에 누락된 파일 추가
-알기 쉽게 그룹으로 통합
-취소
-git reflog
-git reset --hard HEAD@{N}
-Pull
-가져오기 and 병합하기
-내부적으로 Fetch + Merge
-Fetch
-가져오기
-원격저장소(origin)의 내용 확인만 하기
-이름없는 브랜치로 가져옴. git checkout FETCH_HEAD 로 체크아웃 가능
-Push
-밀어넣기
-Tag
-일반 태그 (Lightweight Tag) - 이름정보만
-git tag <tag-name>
-주석 태그 (Anootated Tag) - 상세정보 포함
-git tag -a <tag-name>
-git tag -am <comment> <tag-name>
-git tag 태그목록
-git tag -n 태그목록과 주석내용
-git tag -n <tag-name> 태그삭제
-git checkout <tag-name> 바로 특정상태로 되돌리기
-Remote
-사용법
-git remote add origin <원격저장소 주소> 원격저장소 주소 등록
-git push orgin master 원격저장소 브랜치로 밀어냄.
-git pull 원격 저장소에 맞춰 갱신. 내부적으로 fetch후 merge
-초기화
-git fetch origin
-git reset --hard origin/master
-일반적인 용어
-origin : 로컬 저장소에 대응하는 원격 저장소 주소를 가르키는 remote
-upstream : 원격 저장소가 Fork 했던 저장소. 부모 저장소.
-Diff
-병합 충돌(conflicts)시 직접 수정후
-git diff <원래 브랜치> <비교대상 브랜치>
-Revert
-특정 커밋내용 삭제
-내부적으로 실제 삭제 하는게 아니라, 해당 커밋의 삭제 커밋을 새로 만들어 안전하게 처리
-Reset
+8개 테이블(고객·주문·상품·리뷰·결제·판매자 등)을 통합 분석해 **비즈니스 KPI를 정의하고 고객 세그먼트별 전략 인사이트**를 도출하는 프로젝트입니다.
 
+---
 
-커밋만 되돌리고 싶을때 --soft
-변경한 인덱스의 상태를 원래대로 되돌리고 싶을때 --mixed
-최근의 커밋을 완전히 버리고 이전상태로 복구 --hard
-실수로 reset 했을경우
-git reset --hard ORIG_HEAD
-Cherry-pick
-다른 브랜치의 특정 커밋을 복사하여 현재 브랜치로 가져옴
-git cheery-pick e4ec
-Log
-기본적으로 log가 아니라 식별자 알아보기
-git log --decorate 태그정보를 포함한 이력을 확인
--1이나 -2의 옵션을 출력 로그의 갯수를 지정할수 있음
-Reflog - HEAD의 이동 내역
-Clean - 관리대상이 아닌 파일 삭제
-Tip
-git reset --hard HEAD~ : commit 취소
+## 📊 분석 내용
+
+### 1. KPI 대시보드
+| KPI | 내용 |
+|-----|------|
+| 월별 매출 트렌드 | 시계열 매출 변화 추적 |
+| 카테고리별 주문 현황 | Top 10 상품 카테고리 파악 |
+| 지역별 매출 분포 | 도시·주(State) 단위 매출 지도 분석 |
+| 결제 수단 분포 | 카드·볼레토 등 결제 방식별 비중 |
+| AOV (평균 주문 금액) | 고객별 평균 주문 가치 |
+
+### 2. 고객 세분화 (AOV 기반 3구간)
+
+```
+Entry-Level  (AOV  0 ~ 10)   ── 결제 수단 분석 / 재구매율 추적
+Growth       (AOV 10 ~ 60)   ── 주문당 상품 수 / 재구매 전환율
+High-Value   (AOV 200~300)   ── 할부 결제 패턴 / VIP 관리 전략
+```
+
+### 3. 심화 분석
+
+- 📦 **카테고리별 재구매율** — `bed_bath_table`, `furniture_decor`, `health_beauty` 상위권
+- 🗺️ **판매자 주(State)별 매출** — 지역 거점 판매자 성과 분석
+- 🕐 **리뷰 응답 시간 vs 재구매 전환율** — CS 속도가 충성도에 미치는 영향
+- 💳 **결제 방식 vs 재구매 전환율** — 결제 수단별 고객 LTV 차이
+- 📅 **계절 트렌드** — 2018년 4분기(10~12월) 카테고리 수요 변화 패턴
+
+---
+
+## 🗂️ 데이터 구조
+
+```
+8개 CSV 테이블 병합
+├── customers.csv      고객 ID · 위치 정보
+├── orders.csv         주문 ID · 상태 · 타임스탬프
+├── order_items.csv    주문-상품 매핑 · 가격 · 배송비
+├── products.csv       상품 ID · 카테고리
+├── payments.csv       결제 수단 · 할부 횟수 · 금액
+├── reviews.csv        리뷰 점수 · 응답 시간
+├── sellers.csv        판매자 ID · 위치
+└── locations.csv      위도·경도 지역 정보
+```
+
+---
+
+## 🛠️ 기술 스택
+
+| 분류 | 도구 |
+|------|------|
+| 언어 | Python 3 |
+| 데이터 처리 | pandas, numpy |
+| 시각화 | matplotlib, seaborn |
+| 시계열 | datetime |
+| 환경 | Jupyter Notebook |
+| 버전 관리 | Git / GitHub |
+
+---
+
+## 📁 파일 구조
+
+```
+DA/
+├── Untitled-1.ipynb   # 메인 분석 노트북
+├── dacon.py           # 보조 스크립트
+└── 250410/            # 코딩 학습 기록 (Codetree)
+```
+
+---
+
+## 💡 핵심 인사이트 요약
+
+1. **고가치 고객(High-Value)** 은 할부 결제 비중이 높아 → 할부 프로모션 연계 전략 유효
+2. **리뷰 응답 속도**가 빠를수록 재구매 전환율 상승 → CS 자동화 ROI 증거 확보
+3. **4분기 계절 수요**에 맞춰 카테고리별 재고·마케팅 타이밍 최적화 가능
+4. **Growth 세그먼트**의 주문당 상품 수 증가 = 크로스셀링 기회 영역
+
+---
+
+<div align="center">
+
+*turning data into decisions*
+
+</div>
